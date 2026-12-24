@@ -134,6 +134,48 @@ try:
 
         print("[PASS] Mission persisted in Supabase")
 
+        completion_payload = {
+            "mission_id": mission["mission_id"],
+        }
+
+        for _ in range(2):
+            response = client.post(
+                f"{BASE_URL}/api/workouts/complete",
+                headers=headers,
+                json=completion_payload,
+            )
+            response.raise_for_status()
+
+        print("[PASS] Workout completion")
+
+        response = client.get(
+            f"{BASE_URL}/api/workouts/stats",
+            headers=headers,
+        )
+        response.raise_for_status()
+
+        stats = response.json()
+
+        assert stats["completed_sessions"] == 1
+        assert stats["total_seconds"] == 300
+
+        print("[PASS] Duplicate completion prevented")
+        print("[PASS] Persistent workout statistics")
+
+        response = client.get(
+            f"{BASE_URL}/api/workouts/history",
+            headers=headers,
+        )
+        response.raise_for_status()
+
+        history = response.json()["workouts"]
+
+        assert len(history) == 1
+        assert history[0]["mission_id"] == mission["mission_id"]
+
+        print("[PASS] Workout history retrieved")
+
+
         response = client.post(
             f"{BASE_URL}/api/missions/generate",
             headers=headers,

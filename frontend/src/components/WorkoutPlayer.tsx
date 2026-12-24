@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
-import { Play, Pause, X, Check } from 'lucide-react'
-import type { WorkoutPlan } from '../lib/workout'
+import { useEffect, useState, useRef } from 'react'
+import { Play, Pause, X, Check, LoaderCircle } from 'lucide-react'
+import type { Mission } from '../types/api'
+import { getErrorMessage } from '../lib/api'
 
 interface Props {
-  plan: WorkoutPlan
+  plan: Mission
   onClose: () => void
-  onComplete: (minutes: number) => void
+  onComplete: () => Promise<void>
 }
 
 export default function WorkoutPlayer({
@@ -13,9 +14,21 @@ export default function WorkoutPlayer({
   onClose,
   onComplete,
 }: Props) {
-  const total = plan.duration * 60
-  const [remaining, setRemaining] = useState(total)
+  const [index, setIndex] = useState(0)
+  const [remaining, setRemaining] = useState(
+    plan.exercises[0]?.duration_seconds ?? 0
+  )
   const [running, setRunning] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const saveLock = useRef(false)
+
+  const exercise = plan.exercises[index]
+  const nextExercise = plan.exercises[index + 1]
+
+  const finished =
+    index === plan.exercises.length - 1 &&
+    remaining === 0
 
   useEffect(() => {
     if (!running || remaining <= 0) return
@@ -27,33 +40,106 @@ export default function WorkoutPlayer({
     return () => window.clearTimeout(timer)
   }, [running, remaining])
 
+  function advance() {
+    if (remaining !== 0 || !nextExercise) return
+
+    setRunning(false)
+    setIndex(index + 1)
+    setRemaining(nextExercise.duration_seconds)
+  }
+
+  async function finish() {
+    if (!finished || saveLock.current) return
+
+    saveLock.current = true
+    setSaving(true)
+    setError('')
+
+    try {
+      await onComplete()
+    } catch (err) {
+      setError(getErrorMessage(err))
+    } finally {
+      saveLock.current = false
+      setSaving(false)
+    }
+  }
+
+  function close() {
+    if (saving) return
+
+    if (window.confirm(
+      'Leave this session? Unfinished sessions will not be recorded.'
+    )) {
+      onClose()
+    }
+  }
+
+  if (!exercise) {
+    return (
+      <main className="p-6 space-y-4">
+        <p>No movement is scheduled for this mission.</p>
+        <button className="secondary-button" onClick={onClose}>
+          Back
+        </button>
+      </main>
+    )
+  }
+
   const minutes = Math.floor(remaining / 60)
   const seconds = remaining % 60
-  const progress = (total - remaining) / total
+
+  const progress =
+    1 - remaining / exercise.duration_seconds
 
   return (
     <main className="min-h-dvh px-6 py-8 flex flex-col">
+
       <header className="flex justify-between items-center">
-        <span className="font-extrabold text-accent">
+        <span className="font-extrabold text-accent text-sm">
           MOVEMENT SESSION
         </span>
-        <button aria-label="Exit workout" onClick={onClose}>
+        <button
+          aria-label="Exit workout"
+          disabled={saving}
+          onClick={close}
+        >
           <X />
         </button>
       </header>
 
-      <section className="flex-1 flex flex-col justify-center items-center">
+      <div className="mt-6">
+        <div className="flex justify-between text-xs text-muted">
+          <span>
+            EXERCISE {index + 1} OF {plan.exercises.length}
+          </span>
+          <span className="capitalize">{exercise.intensity}</span>
+        </div>
+
+        <div className="flex gap-1 mt-3">
+          {plan.exercises.map((_, i) => (
+            <div
+              key={i}
+              className={`h-1 flex-1 rounded-full ${
+                i <= index ? 'bg-accent' : 'bg-white/10'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <section className="flex-1 flex flex-col justify-center items-center py-8">
+
         <h1 className="text-3xl font-extrabold text-center">
-          {plan.title}
+          {exercise.name}
         </h1>
 
-        <p className="text-muted text-center mt-3">
-          Walk or march gently at your own pace.
-          Stop if you feel pain or dizziness.
+        <p className="text-muted text-center mt-3 text-sm">
+          {exercise.instructions}
         </p>
 
         <div
-          className="w-64 h-64 rounded-full flex items-center justify-center mt-10"
+          className="w-64 h-64 rounded-full flex items-center justify-center mt-8"
           style={{
             background: `conic-gradient(
               #B7FF00 ${progress * 360}deg,
@@ -68,42 +154,68 @@ export default function WorkoutPlayer({
             </span>
             <span className="text-muted mt-2">
               {remaining === 0
-                ? 'Session complete'
+                ? 'Exercise complete'
                 : 'Time remaining'}
             </span>
           </div>
         </div>
 
-        <p className="text-accent mt-8 font-bold">
+        <p className="text-accent mt-6 font-bold">
           Every minute counts.
         </p>
+
       </section>
 
+      {nextExercise && (
+        <section className="glass-card p-4 mb-4">
+          <p className="text-xs text-muted">UP NEXT</p>
+          <p className="font-bold mt-1">
+            {nextExercise.name} · {nextExercise.duration_seconds}s
+          </p>
+        </section>
+      )}
+
       <footer className="space-y-3">
-        {remaining > 0 && (
+
+        {error && (
+          <p role="alert" className="text-sm text-red-400">
+            {error} Your session has not been confirmed as saved.
+          </p>
+        )}
+
+        {remaining > 0 ? (
           <button
             className="primary-button flex items-center justify-center gap-2"
-            onClick={() => setRunning(!running)}
+            onClick={() => setRunning((value) => !value)}
           >
             {running ? <Pause size={20} /> : <Play size={20} />}
             {running ? 'Pause' : 'Start moving'}
           </button>
+        ) : finished ? (
+          <button
+            disabled={saving}
+            className="primary-button flex items-center justify-center gap-2"
+            onClick={finish}
+          >
+            {saving
+              ? <LoaderCircle className="animate-spin" />
+              : <Check size={20} />}
+            {saving
+              ? 'Saving progress...'
+              : error
+                ? 'Retry saving'
+                : 'Finish session'}
+          </button>
+        ) : (
+          <button className="primary-button" onClick={advance}>
+            Next exercise
+          </button>
         )}
 
-        <button
-          disabled={total - remaining < 60}
-          className="secondary-button flex items-center justify-center gap-2"
-          onClick={() =>
-            onComplete(Math.floor((total - remaining) / 60))
-          }
-        >
-          <Check size={20} />
-          Finish session
-        </button>
-
         <p className="text-center text-xs text-muted">
-          You can stop whenever you need to.
+          {plan.safety_note}
         </p>
+
       </footer>
     </main>
   )

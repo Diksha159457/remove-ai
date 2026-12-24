@@ -2,3 +2,45 @@
 .env
 .env.*
 !.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend generated files
+node_modules/
+dist/
+
+# macOS
+.DS_Store
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend generated files
+node_modules/
+dist/
+*.tsbuildinfo
+
+# macOS
+.DS_Store

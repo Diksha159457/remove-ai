@@ -12,6 +12,20 @@ class Settings(BaseSettings):
     app_name: str = "RE:MOVE"
     app_env: str = "development"
 
+    cors_origins: str = (
+        "http://localhost:5173,"
+        "http://127.0.0.1:5173"
+    )
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.cors_origins.split(",")
+            if origin.strip()
+        ]
+
+
     supabase_url: str
     supabase_secret_key: SecretStr
 

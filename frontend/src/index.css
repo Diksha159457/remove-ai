@@ -143,3 +143,492 @@ button:disabled {
   z-index: 50;
 }
 
+
+/* ========================================
+   RESPONSIVE DASHBOARD
+   ======================================== */
+
+.dashboard-content {
+  min-width: 0;
+}
+
+.sidebar-brand,
+.sidebar-label,
+.sidebar-footer,
+.desktop-widgets {
+  display: none;
+}
+
+.today-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.glass-card {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #C7FF40;
+  box-shadow: 0 0 24px rgba(183, 255, 0, 0.12);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: rgba(183, 255, 0, 0.45);
+  background: rgba(183, 255, 0, 0.04);
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+
+  .dashboard-shell {
+    max-width: 760px;
+    border: none;
+  }
+
+  .dashboard-content {
+    padding-inline: 36px;
+  }
+
+  .dashboard-navigation {
+    max-width: 650px;
+  }
+
+  .today-grid {
+    gap: 28px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+
+  .dashboard-shell {
+    max-width: none;
+    border: none;
+    overflow-x: clip;
+    background:
+      radial-gradient(
+        ellipse at 65% 0%,
+        #142015 0%,
+        #050706 55%
+      );
+  }
+
+  .dashboard-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100dvh;
+    max-width: 1800px;
+    margin-inline: auto;
+  }
+
+  .dashboard-content {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 40px 36px 64px;
+  }
+
+  .dashboard-header {
+    display: none;
+  }
+
+  .dashboard-navigation {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    padding: 32px 18px;
+    border: none;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0;
+    background: #0C110D;
+    box-shadow: none;
+    backdrop-filter: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .sidebar-brand {
+    display: block;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    padding: 0 12px;
+    margin-bottom: 40px;
+  }
+
+  .sidebar-label {
+    display: block;
+    color: #A4AEA5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+  }
+
+  .dashboard-navigation .nav-item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: 12px;
+    transition: background 180ms ease;
+  }
+
+  .dashboard-navigation .nav-item:hover {
+    background: rgba(255,255,255,0.04);
+  }
+
+  .dashboard-navigation .nav-item[aria-current="page"] {
+    background: rgba(183,255,0,0.09);
+    border: 1px solid rgba(183,255,0,0.12);
+  }
+
+  .nav-label {
+    font-size: 14px;
+  }
+
+  .sidebar-footer {
+    display: block;
+    margin-top: auto;
+    padding: 24px 12px 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #A4AEA5;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .sidebar-footer strong {
+    color: #B7FF00;
+  }
+
+  .today-grid {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.65fr)
+      minmax(250px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .today-hero {
+    grid-column: 1 / -1;
+    padding: 12px 0 16px;
+  }
+
+  .today-hero h1 {
+    font-size: clamp(44px, 4.5vw, 72px);
+    line-height: 1.12;
+  }
+
+  .today-hero h1 br {
+    display: none;
+  }
+
+  .today-hero h1 span::before {
+    content: " ";
+  }
+
+  .today-celebration {
+    grid-column: 1 / -1;
+  }
+
+  .energy-section {
+    grid-column: 1;
+  }
+
+  .energy-section button {
+    min-height: 100px;
+  }
+
+  .mission-section {
+    grid-column: 1;
+    padding: 28px;
+    min-height: 280px;
+  }
+
+  .comeback-section {
+    grid-column: 2;
+    grid-row: span 2;
+    padding: 24px;
+  }
+
+  .desktop-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    grid-column: 2;
+  }
+
+  /* Workout and comeback screens remain focused. */
+
+  .dashboard-shell > main {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+
+/* Large desktop */
+
+@media (min-width: 1440px) {
+
+  .dashboard-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .dashboard-content {
+    padding: 56px 56px 80px;
+  }
+
+  .today-grid {
+    gap: 28px;
+  }
+
+  .mission-section {
+    padding: 36px;
+  }
+
+  .energy-section button {
+    min-height: 120px;
+  }
+}
+
+/* Independent dashboard columns */
+
+.today-columns,
+.today-main-column,
+.today-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+
+  .today-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .today-columns {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.65fr)
+      minmax(260px, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  .today-main-column,
+  .today-side-column {
+    gap: 20px;
+  }
+
+  .today-hero {
+    padding: 0 0 8px;
+  }
+
+  .today-hero h1 {
+    font-size: clamp(40px, 4vw, 64px);
+  }
+
+  .dashboard-content {
+    padding-top: 36px;
+  }
+
+  .energy-section button {
+    min-height: 96px;
+    justify-content: center;
+  }
+
+  .mission-section {
+    min-height: 0;
+    padding: 28px;
+  }
+
+  .comeback-section {
+    padding: 22px;
+  }
+
+  .desktop-widgets {
+    gap: 20px;
+  }
+
+  .desktop-widgets > section {
+    padding: 22px;
+  }
+
+  .desktop-widgets .secondary-button {
+    padding: 12px 16px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .dashboard-content {
+    padding: 40px 48px 56px;
+  }
+
+  .today-columns {
+    gap: 28px;
+  }
+}
+
+/* ========================================
+   SOCIAL SQUAD DASHBOARD
+   ======================================== */
+
+.squad-dashboard {
+  width: 100%;
+  min-width: 0;
+}
+
+.squad-actions,
+.squad-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.squad-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #B7FF00;
+  background: rgba(183, 255, 0, 0.08);
+  border-radius: 16px;
+}
+
+.squad-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #A4AEA5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.squad-input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0A100B;
+  color: #F4F7F2;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.squad-input:focus {
+  border-color: #B7FF00;
+}
+
+.squad-input::placeholder {
+  color: #778378;
+}
+
+.squad-pill {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  background: #151F16;
+  color: #A4AEA5;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.squad-pill-active {
+  border-color: #B7FF00;
+  background: rgba(183, 255, 0, 0.08);
+  color: #B7FF00;
+}
+
+.squad-progress-track {
+  height: 12px;
+  background: #29352A;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.squad-progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: #B7FF00;
+  transition: width 0.5s ease;
+}
+
+.squad-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #B7FF00;
+  background: rgba(183, 255, 0, 0.08);
+}
+
+.squad-invite-code {
+  padding: 18px 12px;
+  border: 1px dashed rgba(183, 255, 0, 0.35);
+  border-radius: 12px;
+  background: rgba(183, 255, 0, 0.04);
+  color: #B7FF00;
+  text-align: center;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+@media (min-width: 768px) {
+  .squad-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .squad-detail-grid {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .squad-actions {
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .squad-dashboard h1 {
+    font-size: clamp(36px, 3.5vw, 56px);
+  }
+}

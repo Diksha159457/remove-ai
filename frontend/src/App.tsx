@@ -8,7 +8,11 @@ export default function App() {
   )
 
   return (
-    <div className="app-shell">
+    <div
+      className={`app-shell ${
+        onboarded ? 'dashboard-shell' : 'onboarding-shell'
+      }`}
+    >
       {onboarded ? <Dashboard /> : <Onboarding />}
     </div>
   )
