@@ -506,3 +506,239 @@ body{background:radial-gradient(ellipse at top,#101A10 0, #050706 60%);min-width
 .comeback-action small{display:block;font-size:12px;color:var(--accent);font-weight:750;margin-top:3px}
 .comeback-action svg{color:var(--accent);flex-shrink:0}
 .compact-placard .placard-quote span{display:block;margin-left:0}
+
+/* ENDGAME V4.2 — responsive desktop and tablet, same mobile experience. */
+@media (min-width: 600px) and (max-width: 899px) {
+  #root,.app-shell{max-width:100%;border-inline:0;box-shadow:none}
+  .dashboard-content,.landing,.setup-page,.focus-page{max-width:760px;padding-inline:28px}
+  .dashboard-navigation{width:min(calc(100% - 40px),650px)}
+  .mission-hero{min-height:210px}
+  .mission-hero h2{font-size:56px}
+  .daily-body{padding:24px}
+  .landing-hero{min-height:420px}
+}
+
+@media (min-width: 900px) {
+  #root,.app-shell{width:100%;max-width:none;border:0;box-shadow:none}
+  .app-shell{background:radial-gradient(ellipse 95% 580px at 40% 0%,#101a10 0%,#050706 80%)}
+  .dashboard-layout{max-width:none;display:block;min-height:100dvh}
+
+  /* Real desktop navigation rather than an enlarged phone. */
+  .dashboard-navigation{
+    position:sticky;top:0;bottom:auto;left:auto;right:auto;transform:none;
+    width:100%;height:auto;min-height:74px;display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:22px;padding:11px clamp(24px,4.1vw,70px);
+    border:0;border-bottom:1px solid var(--line);border-radius:0;
+    background:rgba(10,15,11,.94);box-shadow:0 6px 30px #0003;
+  }
+  .dashboard-navigation .sidebar-brand{display:inline-flex;justify-self:start;margin:0;font-size:29px}
+  .dashboard-navigation .nav-links{grid-template-columns:repeat(4,auto);width:auto;gap:6px;justify-content:center}
+  .dashboard-navigation .nav-item{
+    flex-direction:row;justify-content:center;gap:9px;min-height:44px;
+    padding:11px 15px;border-radius:12px;font-size:13px;font-weight:750;white-space:nowrap;
+  }
+  .dashboard-navigation .nav-item svg{width:19px;height:19px}
+  .dashboard-navigation .sidebar-session{display:flex;justify-self:end;gap:9px;margin:0;padding:0;border:none}
+  .dashboard-navigation .sidebar-session .session-avatar{width:36px;height:36px}
+  .dashboard-navigation .sidebar-session small{font-size:10px}
+  .dashboard-content{
+    max-width:1440px;margin:0 auto;padding:24px clamp(28px,4.1vw,64px) 46px;
+    gap:19px;min-width:0;
+  }
+  .dashboard-topline{min-height:22px;margin:0;justify-content:space-between}
+  .dashboard-topline .mobile-brand{display:none}
+  .dashboard-topline .current-page{display:inline;font-size:12px;font-weight:750;color:var(--muted)}
+  .date-label{font-size:12px;gap:8px}
+  .page-heading{margin:2px 0 6px}
+  .page-heading h1,.today-heading h1{font-size:clamp(38px,3.05vw,49px)}
+  .page-heading p{font-size:15px;margin-top:6px}
+  .icon-action{width:44px;height:44px;border-radius:13px}
+  .surface{padding:23px}
+  .panel-heading{margin-bottom:18px}
+  .panel-heading h2,.panel-heading h3{font-size:20px}
+  .panel-heading p{font-size:13px}
+  .primary-button,.secondary-button{min-height:51px;font-size:14px;border-radius:14px}
+  .text-link{font-size:13px}
+
+  /* Today: daily mission on the left, the real habit and social tools on the right. */
+  .dashboard-content:has(> .daily-experience){
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);
+    grid-template-areas:"top top" "heading heading" "mission comeback" "mission week" "mission squad";
+    grid-auto-rows:min-content;align-items:start;align-content:start;
+  }
+  .dashboard-content:has(> .daily-experience):has(> .celebration-banner){
+    grid-template-areas:"top top" "heading heading" "celebration celebration" "mission comeback" "mission week" "mission squad";
+  }
+  .dashboard-content:has(> .daily-experience):has(> .connection-card){
+    grid-template-areas:"top top" "heading heading" "mission comeback" "mission week" "mission connection" "mission squad";
+  }
+  .dashboard-content:has(> .daily-experience):has(> .celebration-banner):has(> .connection-card){
+    grid-template-areas:"top top" "heading heading" "celebration celebration" "mission comeback" "mission week" "mission connection" "mission squad";
+  }
+  .dashboard-content:has(> .daily-experience)>.dashboard-topline{grid-area:top}
+  .dashboard-content:has(> .daily-experience)>.page-heading{grid-area:heading}
+  .dashboard-content:has(> .daily-experience)>.celebration-banner{grid-area:celebration}
+  .dashboard-content:has(> .daily-experience)>.daily-experience{grid-area:mission}
+  .dashboard-content:has(> .daily-experience)>.comeback-strip{grid-area:comeback}
+  .dashboard-content:has(> .daily-experience)>.week-pulse{grid-area:week}
+  .dashboard-content:has(> .daily-experience)>.connection-card{grid-area:connection}
+  .dashboard-content:has(> .daily-experience)>.squad-shortcut{grid-area:squad}
+  .daily-experience{padding:0;border-radius:22px;min-width:0}
+  .mission-hero{min-height:clamp(215px,21vw,290px);padding:clamp(22px,2.8vw,36px);align-items:flex-end}
+  .mission-hero img{object-position:65% 30%}
+  .mission-hero:after{background:linear-gradient(90deg,#050706f2 0%,#050706b0 38%,#05070625 80%),linear-gradient(0deg,#0507067d,transparent 60%)}
+  .hero-label{font-size:13px;margin-bottom:11px}
+  .mission-hero h2{font-size:clamp(58px,5.6vw,88px);line-height:.86;max-width:100%}
+  .mission-hero h2+p{font-size:13px;margin-top:14px}
+  .daily-body{padding:24px;gap:14px}
+  .daily-body .panel-heading h2{font-size:21px}
+  .energy-grid{gap:12px}
+  .energy-button{min-height:83px;font-size:14px;gap:8px}
+  .energy-button svg{width:25px;height:25px}
+  .energy-feedback{font-size:13px}
+  .mission-panel .primary-button{min-height:54px;font-size:15px}
+  .mission-result{padding:19px}
+  .mission-result h3{font-size:26px}
+  .mission-result p,.exercise-preview,.safety-note{font-size:13px}
+  .comeback-strip{padding:20px;grid-template-columns:48px minmax(0,1fr) 28px;gap:11px}
+  .comeback-strip .feature-icon{width:48px;height:48px;border-radius:14px}
+  .comeback-action strong{font-size:17px}
+  .comeback-action small,.comeback-strip .rest-link{font-size:13px}
+  .week-pulse{padding:23px;min-width:0}
+  .week-summary strong{font-size:45px}
+  .week-summary>span{font-size:13px}
+  .day-grid{gap:6px}
+  .day-mark{width:min(100%,42px);border-radius:12px}
+  .day-cell{font-size:12px}
+  .day-cell small{font-size:10px}
+  .week-note{font-size:13px}
+  .squad-shortcut{
+    position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;
+    overflow:hidden;min-height:136px;padding:22px;background:#121b12;border-radius:19px;
+  }
+  .squad-shortcut img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;border-radius:0;object-position:65% 39%}
+  .squad-shortcut:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050706f2,#05070690 55%,#05070614),linear-gradient(0deg,#050706a0,transparent)}
+  .squad-shortcut strong{font-size:23px;line-height:1.15;font-weight:800}
+  .squad-shortcut small{font-size:12px;color:#d2d9d1;margin-top:5px}
+  .squad-shortcut>svg{width:24px;height:24px}
+  .squad-shortcut:hover,.comeback-action:hover{filter:brightness(1.08)}
+  .connection-card{padding:15px 18px;font-size:13px}
+
+  /* Weekly progress: roomy, meaningful metrics; no invented data. */
+  .dashboard-content:has(> .progress-top){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  .dashboard-content:has(> .progress-top)>.dashboard-topline,
+  .dashboard-content:has(> .progress-top)>.page-heading,
+  .dashboard-content:has(> .progress-top)>.connection-card,
+  .dashboard-content:has(> .progress-top)>[role=status],
+  .dashboard-content:has(> .progress-top)>.compact-placard{grid-column:1/-1}
+  .progress-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .stat-panel{min-height:205px;padding:22px;align-content:center}
+  .stat-panel strong{font-size:56px}
+  .stat-panel span{font-size:13px}
+  .dashboard-content:has(> .progress-top)>.week-pulse{height:100%}
+  .dashboard-content:has(> .progress-top):not(:has(> .rm-analytics))>.history-panel{grid-column:1/-1}
+  .history-panel{padding:24px}
+  .history-panel .primary-button{width:auto;padding-inline:24px}
+  .rm-chart{height:195px}
+  .rm-chart-track{max-width:45px}
+  .history-row{padding:13px 0}
+  .compact-placard{min-height:113px;align-items:center}
+  .compact-placard .placard-inner{padding:22px 27px}
+  .compact-placard .placard-quote{font-size:44px}
+  .compact-placard .placard-quote span{display:inline;margin-left:.15em}
+
+  /* Squad and profile */
+  .squad-dashboard{gap:19px}
+  .squad-dashboard .page-heading>.secondary-button{min-height:46px;font-size:13px;padding:11px 17px}
+  .squad-detail-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+  .squad-detail-grid .glass-card,.squad-actions form{padding:24px}
+  .squad-detail-grid>div{gap:18px}
+  .squad-detail-grid section{gap:15px}
+  .squad-progress-track{height:13px}
+  .squad-pill{font-size:13px;padding:10px 16px}
+  .squad-invite-code{font-size:30px}
+  .squad-dashboard:has(>.squad-actions):not(:has(>.squad-detail-grid)){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  .squad-dashboard:has(>.squad-actions):not(:has(>.squad-detail-grid))>.page-heading,
+  .squad-dashboard:has(>.squad-actions):not(:has(>.squad-detail-grid))>[role=alert],
+  .squad-dashboard:has(>.squad-actions):not(:has(>.squad-detail-grid))>[role=status]{grid-column:1/-1}
+  .squad-dashboard:has(>.squad-actions):not(:has(>.squad-detail-grid))>.squad-placard{min-height:365px;align-self:stretch}
+  .squad-placard .placard-quote{font-size:clamp(55px,5vw,74px)}
+  .squad-placard .placard-inner{padding:28px}
+  .squad-dashboard:has(>.squad-detail-grid)>.squad-actions{max-width:650px}
+  .squad-actions{gap:12px}
+  .profile-identity{padding:22px 26px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(120deg,#151f16,#0b110d)}
+  .profile-identity .session-avatar{width:68px;height:68px}
+  .profile-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+  .preference-list>div{padding:20px 0;font-size:15px}
+  .profile-edit label{font-size:14px}
+  .personal-context>p,.guest-panel>.muted{font-size:14px}
+  .dashboard-stack{gap:18px}
+
+  /* Public landing and onboarding are also true desktop compositions. */
+  .landing{
+    max-width:1340px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr);
+    grid-template-areas:"header header" "hero demo" "hero benefits" "start benefits";
+    grid-template-rows:auto minmax(240px,auto) auto auto;gap:22px;padding:0 42px 42px;align-items:start;
+  }
+  .landing-header{grid-area:header;min-height:76px}
+  .landing-header .wordmark{font-size:32px}
+  .guest-pill{font-size:13px}
+  .landing-hero{grid-area:hero;min-height:510px;height:100%;padding:42px;border-radius:26px}
+  .landing-hero-photo{object-position:76% 37%}
+  .landing-hero:after{background:linear-gradient(90deg,#050706e8,#0507068c 52%,#0507061a),linear-gradient(0deg,#050706c7,transparent 70%)}
+  .landing-hero h1{font-size:clamp(76px,8vw,120px)}
+  .landing-hero-copy>p:not(.eyebrow){font-size:16px;max-width:390px;margin-top:24px}
+  .landing-start{grid-area:start;height:56px;font-size:16px}
+  .demo-panel{grid-area:demo;padding:26px;gap:17px}
+  .demo-panel .panel-heading h2{font-size:23px}
+  .sample-result{padding:19px}
+  .sample-result h3{font-size:23px}
+  .sample-result p{font-size:13px}
+  .landing-benefits{grid-area:benefits;display:grid;gap:17px;padding:21px 0}
+  .landing-benefits>div{align-items:flex-start;gap:15px}
+  .landing-benefits strong{font-size:16px}
+  .landing-benefits small{font-size:13px;margin-top:3px}
+  .setup-page,.focus-page{max-width:1180px;padding:0 40px 44px}
+  .setup-header,.focus-header{min-height:78px;margin-bottom:28px}
+  .setup-layout,.focus-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+  .setup-visual{display:grid;gap:17px}
+  .setup-visual .editorial-placard{min-height:340px}
+  .setup-visual .placard-quote,.focus-placard .placard-quote{font-size:clamp(55px,5vw,78px)}
+  .setup-visual .placard-inner,.focus-placard .placard-inner{padding:30px}
+  .setup-summary{display:block}
+  .setup-form,.focus-card{padding:28px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#151f16,#0e1410)}
+  .setup-steps{margin-bottom:24px}
+  .setup-steps small{font-size:12px}
+  .setup-form h1,.focus-card h1{font-size:38px}
+  .setup-form>.muted,.focus-card>.muted{font-size:14px}
+  .choice{min-height:75px;padding:16px}
+  .choice strong{font-size:16px}
+  .choice small{font-size:13px}
+  .focus-placard{min-height:400px;align-self:stretch}
+  .player-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+  .player-card{padding:30px;gap:19px}
+  .player-card h1{font-size:38px}
+  .player-instructions{font-size:15px}
+  .timer-ring{width:min(100%,280px);margin:12px auto 18px}
+  .timer-inner strong{font-size:65px}
+  .player-placard{min-height:160px}
+  .player-placard .placard-quote{font-size:50px}
+  .queue-row{padding:15px 9px}
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .dashboard-navigation{gap:12px;padding-inline:22px}
+  .dashboard-navigation .sidebar-session>span:last-child{display:none}
+  .dashboard-navigation .nav-item{padding-inline:10px;gap:7px}
+  .dashboard-content{padding-inline:26px;gap:15px}
+  .dashboard-content:has(> .daily-experience){grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}
+  .daily-body,.week-pulse{padding:18px}
+  .mission-hero{min-height:205px}
+  .mission-hero h2{font-size:53px}
+  .energy-grid{gap:7px}
+  .energy-button{font-size:13px;min-height:73px}
+  .landing{padding-inline:28px;gap:15px}
+  .landing-hero{min-height:470px;padding:30px}
+  .landing-hero h1{font-size:77px}
+  .setup-page,.focus-page{padding-inline:28px}
+  .setup-form,.focus-card{padding:22px}
+}
