@@ -51,7 +51,7 @@ export default function ActivityChart({ history }: Props) {
   ) / 10
 
   return (
-    <section className="glass-card rm-analytics">
+    <section className="surface rm-analytics">
       <div className="rm-analytics-header">
         <div>
           <h3>Movement activity</h3>

@@ -1,5 +1,6 @@
+import Placard from './Placard'
 import { useEffect, useState, useRef } from 'react'
-import { Play, Pause, X, Check, LoaderCircle } from 'lucide-react'
+import { Play, Pause, X, Check, LoaderCircle, ArrowRight } from 'lucide-react'
 import type { Mission } from '../types/api'
 import { getErrorMessage } from '../lib/api'
 
@@ -93,130 +94,26 @@ export default function WorkoutPlayer({
     1 - remaining / exercise.duration_seconds
 
   return (
-    <main className="rm-focus-screen rm-workout-screen flex flex-col">
-
-      <header className="flex justify-between items-center">
-        <span className="font-extrabold text-accent text-sm">
-          MOVEMENT SESSION
-        </span>
-        <button
-          aria-label="Exit workout"
-          disabled={saving}
-          onClick={close}
-        >
-          <X />
-        </button>
-      </header>
-
-      <div className="mt-6">
-        <div className="flex justify-between text-xs text-muted">
-          <span>
-            EXERCISE {index + 1} OF {plan.exercises.length}
-          </span>
-          <span className="capitalize">{exercise.intensity}</span>
-        </div>
-
-        <div className="flex gap-1 mt-3">
-          {plan.exercises.map((_, i) => (
-            <div
-              key={i}
-              className={`h-1 flex-1 rounded-full ${
-                i <= index ? 'bg-accent' : 'bg-white/10'
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-
-      <section className="flex-1 flex flex-col justify-center items-center py-8">
-
-        <h1 className="text-3xl font-extrabold text-center">
-          {exercise.name}
-        </h1>
-
-        <p className="text-muted text-center mt-3 text-sm">
-          {exercise.instructions}
-        </p>
-
-        <div
-          className="rm-timer-ring rounded-full flex items-center justify-center mt-8"
-          style={{
-            background: `conic-gradient(
-              #B7FF00 ${progress * 360}deg,
-              #263629 0deg
-            )`,
-          }}
-        >
-          <div className="rm-timer-inner rounded-full bg-background flex flex-col items-center justify-center">
-            <span className="text-6xl font-extrabold tabular-nums">
-              {String(minutes).padStart(2, '0')}:
-              {String(seconds).padStart(2, '0')}
-            </span>
-            <span className="text-muted mt-2">
-              {remaining === 0
-                ? 'Exercise complete'
-                : 'Time remaining'}
-            </span>
-          </div>
-        </div>
-
-        <p className="text-accent mt-6 font-bold">
-          Every minute counts.
-        </p>
-
-      </section>
-
-      {nextExercise && (
-        <section className="glass-card p-4 mb-4">
-          <p className="text-xs text-muted">UP NEXT</p>
-          <p className="font-bold mt-1">
-            {nextExercise.name} · {nextExercise.duration_seconds}s
-          </p>
+    <main className="focus-page">
+      <header className="focus-header"><span className="wordmark">RE<span>:</span>MOVE.</span><button className="secondary-button compact" aria-label="Exit workout" disabled={saving} onClick={close}><X size={18}/> Exit session</button></header>
+      <div className="player-grid">
+        <section className="surface player-card">
+          <div className="player-title"><p className="eyebrow">Exercise {index + 1} of {plan.exercises.length}</p><span className="source-label">{exercise.intensity}</span></div>
+          <div className="player-steps">{plan.exercises.map((_, i) => <span key={i} className={i <= index ? 'active' : ''}/>)}</div>
+          <h1>{exercise.name}</h1><p className="muted player-instructions">{exercise.instructions}</p>
+          <div className="timer-ring" style={{ background: `conic-gradient(var(--accent) ${progress * 360}deg, var(--line) 0deg)` }}><div className="timer-inner"><strong>{String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}</strong><span>{remaining === 0 ? 'Exercise complete' : 'Time remaining'}</span></div></div>
+          {error && <p role="alert" className="error-text">{error} Your session has not been confirmed as saved.</p>}
+          {remaining > 0 ? <button className="primary-button" onClick={() => setRunning(value => !value)}>{running ? <Pause size={20}/> : <Play size={20}/>} {running ? 'Pause' : 'Start moving'}</button> : finished ? <button className="primary-button" disabled={saving} onClick={finish}>{saving ? <LoaderCircle className="animate-spin"/> : <Check size={20}/>} {saving ? 'Saving progress…' : error ? 'Retry saving' : 'Finish session'}</button> : <button className="primary-button" onClick={advance}>Next exercise <ArrowRight size={19}/></button>}
+          <p className="safety-note">{plan.safety_note}</p>
         </section>
-      )}
-
-      <footer className="space-y-3">
-
-        {error && (
-          <p role="alert" className="text-sm text-red-400">
-            {error} Your session has not been confirmed as saved.
-          </p>
-        )}
-
-        {remaining > 0 ? (
-          <button
-            className="primary-button flex items-center justify-center gap-2"
-            onClick={() => setRunning((value) => !value)}
-          >
-            {running ? <Pause size={20} /> : <Play size={20} />}
-            {running ? 'Pause' : 'Start moving'}
-          </button>
-        ) : finished ? (
-          <button
-            disabled={saving}
-            className="primary-button flex items-center justify-center gap-2"
-            onClick={finish}
-          >
-            {saving
-              ? <LoaderCircle className="animate-spin" />
-              : <Check size={20} />}
-            {saving
-              ? 'Saving progress...'
-              : error
-                ? 'Retry saving'
-                : 'Finish session'}
-          </button>
-        ) : (
-          <button className="primary-button" onClick={advance}>
-            Next exercise
-          </button>
-        )}
-
-        <p className="text-center text-xs text-muted">
-          {plan.safety_note}
-        </p>
-
-      </footer>
+        <aside className="dashboard-stack">
+          <Placard title="YOUR PACE." accent="YOUR RULES." tone="lime" className="player-placard"/>
+          <section className="surface player-queue"><div className="panel-heading"><div><h2>{plan.title}</h2><p>{plan.duration_seconds / 60} min session</p></div></div>
+            {plan.exercises.map((item,i) => <div key={`${item.exercise_id}-${i}`} className={`queue-row ${i === index ? 'current' : ''}`}><span>{i < index ? <Check size={16}/> : String(i + 1).padStart(2, '0')}</span><strong>{item.name}</strong><small>{item.duration_seconds}s</small></div>)}
+            {nextExercise && <p className="muted small">Up next: {nextExercise.name}</p>}
+          </section>
+        </aside>
+      </div>
     </main>
   )
 }

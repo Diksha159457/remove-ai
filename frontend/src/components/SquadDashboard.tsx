@@ -1,3 +1,4 @@
+import Placard from './Placard'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
@@ -11,7 +12,6 @@ import {
   Sparkles,
   LoaderCircle,
   LogOut,
-  Target,
   User,
 } from 'lucide-react'
 
@@ -159,6 +159,7 @@ export default function SquadDashboard({
       setNotice('Your squad has been created.')
 
       await loadSquads(squad.id)
+      setShowForms(false)
     })
   }
 
@@ -174,6 +175,7 @@ export default function SquadDashboard({
       setNotice('Welcome to your squad.')
 
       await loadSquads(squad.id)
+      setShowForms(false)
     })
   }
 
@@ -205,24 +207,14 @@ export default function SquadDashboard({
     })
   }
 
+  const [showForms, setShowForms] = useState(false)
+  const [formMode, setFormMode] = useState<'create' | 'join'>('create')
   const disabled = busy || loading
 
   return (
-    <div className="squad-dashboard space-y-6">
-      <header>
-        <p className="text-xs tracking-widest text-muted mb-3">
-          YOUR COMMUNITY
-        </p>
-
-        <h1 className="text-4xl font-extrabold tracking-tight">
-          Better <span className="text-accent">together.</span>
-        </h1>
-
-        <p className="text-muted mt-3">
-          No rankings. No pressure. Just shared progress.
-        </p>
-      </header>
-
+    <div className="squad-dashboard">
+      <div className="page-heading"><div><h1>Your squads</h1><p>Shared goals. Individual pace.</p></div>{squads.length > 0 && <button className="secondary-button compact" onClick={() => setShowForms(v => !v)} aria-expanded={showForms}><Plus size={17}/>{showForms ? 'Hide forms' : 'Create or join'}</button>}</div>
+      {!selected && <Placard title="MOVE AS ONE." caption="One shared goal, at your own pace." image="community" className="squad-placard"/>}
       {error && (
         <div role="alert" className="glass-card p-4 text-red-400">
           {error}
@@ -242,9 +234,9 @@ export default function SquadDashboard({
         </div>
       )}
 
-      <div className="squad-actions">
-
-        <form
+      {(showForms || (!loading && squads.length === 0)) && <div className="squad-actions">
+        <div className="segmented-tabs" aria-label="Squad action"><button aria-pressed={formMode === 'create'} onClick={() => setFormMode('create')}>Create</button><button aria-pressed={formMode === 'join'} onClick={() => setFormMode('join')}>Join with code</button></div>
+        {formMode === 'create' && <form
           onSubmit={handleCreate}
           className="glass-card p-6 space-y-4"
         >
@@ -302,9 +294,9 @@ export default function SquadDashboard({
             <Plus size={19} />
             Create squad
           </button>
-        </form>
+        </form>}
 
-        <form
+        {formMode === 'join' && <form
           onSubmit={handleJoin}
           className="glass-card p-6 space-y-4"
         >
@@ -342,7 +334,7 @@ export default function SquadDashboard({
 
           <button
             type="submit"
-            className="secondary-button"
+            className="primary-button"
             disabled={disabled || invite.length !== 8}
           >
             Join squad
@@ -351,27 +343,10 @@ export default function SquadDashboard({
           <p className="text-xs text-muted">
             Ask a friend for their squad invitation code.
           </p>
-        </form>
+        </form>}
       </div>
 
-      {!loading && squads.length === 0 && !error && (
-        <section className="glass-card p-8 text-center space-y-3">
-          <Target
-            size={38}
-            className="text-accent mx-auto"
-          />
-
-          <h2 className="text-xl font-bold">
-            Small steps are better together.
-          </h2>
-
-          <p className="text-muted text-sm">
-            Create or join your first squad to start
-            contributing towards a shared movement goal.
-          </p>
-        </section>
-      )}
-
+      }
       {squads.length > 0 && (
         <section className="flex flex-wrap items-center gap-3">
           {squads.map((squad) => (
@@ -404,9 +379,7 @@ export default function SquadDashboard({
 
           <section className="glass-card p-6 space-y-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs tracking-widest text-muted">
-                WEEKLY SHARED GOAL
-              </p>
+              <p className="text-xs font-bold text-muted">This week’s shared goal</p>
 
               <button
                 type="button"
@@ -453,12 +426,12 @@ export default function SquadDashboard({
               aria-label="Weekly squad progress"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={selected.progress_percent}
+              aria-valuenow={Math.min(100, Math.max(0, selected.progress_percent))}
             >
               <div
                 className="squad-progress-fill"
                 style={{
-                  width: `${selected.progress_percent}%`,
+                  width: `${Math.min(100, Math.max(0, selected.progress_percent))}%`,
                 }}
               />
             </div>
@@ -479,6 +452,10 @@ export default function SquadDashboard({
               </p>
             )}
 
+            <div className="squad-personal">
+              <span><Sparkles size={19}/></span><div><strong>Move for your squad</strong><p>Your personalized mission contributes to this shared goal.</p></div>
+            </div>
+            <button className="primary-button" disabled={disabled} onClick={() => onStartMission(selected.id)}>Generate adaptive squad mission</button>
             <div className="border-t border-white/10 pt-4">
               <h3 className="font-bold mb-4">
                 Everyone contributes
@@ -544,33 +521,6 @@ export default function SquadDashboard({
                   : <Copy size={18} />}
 
                 {copied ? 'Code copied' : 'Copy invitation code'}
-              </button>
-            </section>
-
-            <section className="glass-card p-6 space-y-4">
-              <div className="flex items-center gap-2 text-accent">
-                <Sparkles size={19} />
-                <p className="text-xs font-bold tracking-widest">
-                  MOVE FOR YOUR SQUAD
-                </p>
-              </div>
-
-              <h3 className="text-xl font-bold">
-                Your pace. Our progress.
-              </h3>
-
-              <p className="text-sm text-muted">
-                Complete a personalized daily mission.
-                Your movement will count towards your
-                squad's shared weekly goal.
-              </p>
-
-              <button
-                className="primary-button"
-                disabled={disabled}
-                onClick={() => onStartMission(selected.id)}
-              >
-                Generate adaptive squad mission
               </button>
             </section>
 

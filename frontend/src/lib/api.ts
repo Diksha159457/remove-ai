@@ -63,6 +63,9 @@ export function getErrorMessage(error: unknown): string {
       return 'Unable to connect. Check your internet connection.'
     }
 
+    if (error.response.status === 401) return 'Session could not be verified (401). Retry your connection.'
+    if (error.response.status === 404) return 'API endpoint not found (404). Check the backend URL.'
+    if (error.response.status >= 500) return `Server error (${error.response.status}). Please retry.`
     if (error.response.status === 429) {
       return 'Too many requests. Please try again shortly.'
     }
