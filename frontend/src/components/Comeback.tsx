@@ -22,7 +22,7 @@ export default function Comeback({ onAdapt, onClose }: Props) {
     useState<ComebackReason>('busy')
 
   return (
-    <main className="min-h-dvh px-6 py-10 flex flex-col">
+    <main className="rm-focus-screen rm-comeback-screen flex flex-col">
       <RefreshCw size={40} className="text-accent mb-8" />
 
       <h1 className="text-4xl font-extrabold leading-tight">

@@ -93,7 +93,7 @@ export default function WorkoutPlayer({
     1 - remaining / exercise.duration_seconds
 
   return (
-    <main className="min-h-dvh px-6 py-8 flex flex-col">
+    <main className="rm-focus-screen rm-workout-screen flex flex-col">
 
       <header className="flex justify-between items-center">
         <span className="font-extrabold text-accent text-sm">
@@ -139,7 +139,7 @@ export default function WorkoutPlayer({
         </p>
 
         <div
-          className="w-64 h-64 rounded-full flex items-center justify-center mt-8"
+          className="rm-timer-ring rounded-full flex items-center justify-center mt-8"
           style={{
             background: `conic-gradient(
               #B7FF00 ${progress * 360}deg,
@@ -147,7 +147,7 @@ export default function WorkoutPlayer({
             )`,
           }}
         >
-          <div className="w-60 h-60 rounded-full bg-background flex flex-col items-center justify-center">
+          <div className="rm-timer-inner rounded-full bg-background flex flex-col items-center justify-center">
             <span className="text-6xl font-extrabold tabular-nums">
               {String(minutes).padStart(2, '0')}:
               {String(seconds).padStart(2, '0')}

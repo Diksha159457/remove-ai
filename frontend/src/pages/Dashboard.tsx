@@ -1,3 +1,4 @@
+import ActivityChart from '../components/ActivityChart'
 import SquadDashboard from '../components/SquadDashboard'
 import { useState, useRef } from 'react'
 import {
@@ -354,7 +355,7 @@ export default function Dashboard() {
                 {mission.exercises.map((exercise, i) => (
                   <div
                     key={`${exercise.exercise_id}-${i}`}
-                    className="flex items-center justify-between gap-3 border-b border-white/5 py-3"
+                    className="mission-exercise flex items-center justify-between gap-3"
                   >
                     <span className="text-sm font-medium">
                       {i + 1}. {exercise.name}
@@ -502,7 +503,7 @@ export default function Dashboard() {
             Your <span className="text-accent">momentum.</span>
           </h1>
 
-          <p className="text-muted">
+          <p className="rm-page-intro">
             Every small step adds up.
           </p>
 
@@ -518,7 +519,7 @@ export default function Dashboard() {
             </p>
           )}
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="rm-stat-grid">
             <section className="glass-card p-5">
               <Flame className="text-accent mb-4" />
               <p className="text-4xl font-extrabold">
@@ -536,7 +537,11 @@ export default function Dashboard() {
             </section>
           </div>
 
-          <section className="glass-card p-5">
+          {!progressLoading && !progressError && (
+            <ActivityChart history={history} />
+          )}
+
+          <section className="glass-card rm-history">
             <h3 className="font-bold mb-4">Recent movement</h3>
 
             {!progressLoading && !progressError && stats &&
@@ -549,7 +554,7 @@ export default function Dashboard() {
             {history.map((workout) => (
               <div
                 key={workout.id}
-                className="py-3 border-b border-white/5 flex justify-between gap-2"
+                className="rm-history-row"
               >
                 <div>
                   <p className="font-bold text-sm">
@@ -592,28 +597,45 @@ export default function Dashboard() {
             Your <span className="text-accent">space.</span>
           </h1>
 
-          <section className="glass-card p-5 space-y-4">
-            <div>
-              <p className="text-muted text-xs">YOUR GOAL</p>
-              <p className="font-bold capitalize">{profile.goal}</p>
+          <p className="rm-page-intro">
+            Your fitness. Your preferences. Your pace.
+          </p>
+
+          <div className="rm-profile-grid">
+
+          <section className="glass-card rm-profile-card">
+            <div className="rm-profile-avatar">
+              <span className="text-2xl font-extrabold">R.</span>
             </div>
-            <div>
+
+            <h2>Movement preferences</h2>
+
+            <div className="rm-profile-item">
+              <p className="text-muted text-xs">YOUR GOAL</p>
+              <p className="font-bold capitalize">{profile.goal === 'habit' ? 'Build a habit' : profile.goal === 'strength' ? 'Get stronger' : 'Feel better'}</p>
+            </div>
+            <div className="rm-profile-item">
               <p className="text-muted text-xs">DAILY TIME</p>
               <p className="font-bold">{profile.duration} minutes</p>
             </div>
-            <div>
+            <div className="rm-profile-item">
               <p className="text-muted text-xs">ENVIRONMENT</p>
               <p className="font-bold capitalize">{profile.location}</p>
             </div>
           </section>
 
-          <section className="glass-card p-5">
-            <p className="font-bold">Guest account</p>
+          <section className="glass-card rm-profile-card">
+            <div className="rm-profile-avatar">
+              <span className="text-2xl font-extrabold">G</span>
+            </div>
+            <h2>Guest account</h2>
+            <p className="text-accent text-sm mt-3">Guest session</p>
             <p className="text-muted text-sm mt-2">
               Your progress is saved to your guest account.
               Clearing browser storage may remove access to it.
             </p>
           </section>
+          </div>
         </>
       )}
 
